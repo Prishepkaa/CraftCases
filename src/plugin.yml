@@ -1,0 +1,18 @@
+name: CraftCases
+version: 1.0.0
+main: com.buffy.craftcases.CraftCases
+api-version: '1.20'
+author: CraftCases
+description: Cases with roulette animation, weighted rewards and GUI menu.
+commands:
+  cases:
+    description: Open cases menu or manage config
+    aliases: [cc, craftcases]
+    usage: /cases [list|reload|add <case> [weight]|edit <case>|give <player> <case> [amount]|giveall <case> [amount]]
+permissions:
+  craftcases.use:
+    description: Allows to open cases and menu
+    default: true
+  craftcases.admin:
+    description: Allows to give keys, reload config and edit cases
+    default: op

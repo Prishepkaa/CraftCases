@@ -1,0 +1,115 @@
+# CraftCases configuration
+# Предметы из игры добавляются командой /cases add <кейс> [вес] с предметом в руке
+# или через редактор /cases edit <кейс>: положи предмет из инвентаря в пустой слот.
+# Кейсы открываются по ключам: /cases give <игрок> <кейс> [кол-во], /cases giveall <кейс> [кол-во].
+# Ключи виртуальные: хранятся в плагине (keys.yml), а не в инвентаре.
+# Такие награды хранят поле item-data (предмет в Base64), его не нужно править вручную.
+settings:
+  menu-title: "&8» &6&lКЕЙСЫ &8«"
+  preview-title: "&8» &eНаграды: %case% &8«"
+  roulette-title: "&8» &6Открытие: %case% &8«"
+  editor-title: "&8» &eРедактор: %case% &8«"
+  broadcast-format: "&6[CraftCases] &e%player% &fвыбил &b%reward% &fиз кейса &e%case%&f!"
+
+messages:
+  no-permission: "&cНедостаточно прав."
+  player-only: "&cКоманда только для игрока."
+  unknown-case: "&cКейс &e%case% &cне найден. Доступные: &e%cases%"
+  roulette-busy: "&cВы уже открываете кейс."
+  opened: "&aВы открыли кейс &e%case% &aи получили: &e%reward%&a!"
+  reloaded: "&aКонфиг CraftCases перезагружен. Кейсов: &e%cases%"
+  cases-list: "&eДоступные кейсы: &f%cases%"
+  no-rewards: "&cУ кейса &e%case% &cнет наград в конфиге."
+  add-usage: "&e/cases add <кейс> [вес] &f- добавить предмет из руки в кейс"
+  no-item: "&cВозьми предмет в руку, который хочешь добавить в кейс."
+  bad-weight: "&cВес должен быть целым числом от 1."
+  add-failed: "&cНе удалось сохранить предмет в конфиг."
+  reward-added: "&aПредмет добавлен в кейс &e%case% &aкак &e%reward% &a(вес &e%weight%&a, шанс &e%chance%%&a)."
+  edit-usage: "&e/cases edit <кейс> &f- открыть редактор кейса"
+  editor-weight: "&aВес &e%reward% &fтеперь &e%weight% &7(&e%chance%%&7)."
+  editor-removed: "&aНаграда &e%reward% &aудалена из кейса &e%case%&a."
+  give-usage: "&e/cases give <игрок> <кейс> [кол-во] &f- выдать ключи игроку"
+  giveall-usage: "&e/cases giveall <кейс> [кол-во] &f- выдать ключи всем онлайн"
+  bad-amount: "&cКоличество должно быть целым числом от 1 до 10000."
+  player-not-found: "&cИгрок &e%player% &cне в сети."
+  key-given: "&aВыдан ключ &e%case% &aигроку &e%player% &a(%amount% шт.)."
+  key-received: "&aВы получили ключ от кейса &e%case% &a(%amount% шт.)."
+  keyall: "&aВыдано по &e%amount% &aключей кейса &e%case% &aвсем игрокам (%players%)."
+  no-key: "&cУ вас нет ключа от кейса &e%case%&c."
+  usage: "&e/cases &f- меню | &e/cases give <игрок> <кейс> [кол-во] | &e/cases giveall <кейс> [кол-во] | &e/cases edit <кейс> | &e/cases add <кейс> [вес] | &e/cases reload | &e/cases list"
+
+cases:
+  common:
+    display-name: "&aОбычный кейс"
+    icon: CHEST
+    rewards:
+      - id: gold
+        display: GOLD_INGOT
+        name: "&6Золото"
+        weight: 50
+        commands:
+          - "give %player% gold_ingot 8"
+      - id: iron
+        display: IRON_INGOT
+        name: "&7Железо"
+        weight: 30
+        commands:
+          - "give %player% iron_ingot 16"
+      - id: diamonds
+        display: DIAMOND
+        name: "&bАлмазы"
+        weight: 20
+        commands:
+          - "give %player% diamond 4"
+  rare:
+    display-name: "&bРедкий кейс"
+    icon: ENDER_CHEST
+    rewards:
+      - id: xp
+        display: EXPERIENCE_BOTTLE
+        name: "&aОпыт"
+        weight: 40
+        commands:
+          - "experience add %player% 15 levels"
+      - id: diamonds
+        display: DIAMOND
+        name: "&bАлмазы"
+        weight: 35
+        commands:
+          - "give %player% diamond 12"
+      - id: apples
+        display: GOLDEN_APPLE
+        name: "&6Золотые яблоки"
+        weight: 25
+        commands:
+          - "give %player% golden_apple 4"
+  legendary:
+    display-name: "&6Легендарный кейс"
+    icon: CHEST
+    rewards:
+      - id: netherite
+        display: NETHERITE_INGOT
+        name: "&8Незеритовый слиток"
+        weight: 40
+        commands:
+          - "give %player% netherite_ingot 1"
+      - id: elytra
+        display: ELYTRA
+        name: "&dЭлитры"
+        weight: 25
+        commands:
+          - "give %player% elytra 1"
+      - id: god_apple
+        display: ENCHANTED_GOLDEN_APPLE
+        name: "&6Зачарованное золотое яблоко"
+        weight: 20
+        broadcast: true
+        commands:
+          - "give %player% enchanted_golden_apple 2"
+      - id: sword
+        display: DIAMOND_SWORD
+        name: "&bАлмазный меч"
+        weight: 15
+        broadcast: true
+        commands:
+          - "give %player% diamond_sword 1"
